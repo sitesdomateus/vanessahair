@@ -143,6 +143,43 @@ h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;line-hei
 @media(max-width:860px){.servicos{grid-template-columns:1fr 1fr}.servico:nth-child(3n+2),.servico:nth-child(3n+3){padding-left:8px;border-left:0}.servico:nth-child(even){padding-left:22px;border-left:1px solid #3a3335}}
 @media(max-width:520px){.servicos{grid-template-columns:1fr}.servico:nth-child(even){padding-left:8px;border-left:0}}
 
+
+/* Tabela de preços */
+.precos-bg{background:var(--rosa-claro)}
+.abas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:36px}
+.aba{border:1px solid var(--rosa-medio);background:#fff;color:var(--tinta);font:500 .9rem 'Jost',sans-serif;letter-spacing:.04em;padding:10px 18px;border-radius:999px;cursor:pointer;transition:background .15s,color .15s}
+.aba:hover{border-color:var(--tinta)}
+.aba.ativa{background:var(--tinta);color:#fff;border-color:var(--tinta)}
+.painel{display:none;margin-top:30px}
+.painel.ativo{display:block}
+.painel-intro{text-align:center;color:var(--suave);font-weight:300;max-width:640px;margin:0 auto 24px}
+.combos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+.combo{background:#fff;border-radius:24px;padding:26px 26px 22px;border:1px solid var(--linha);display:flex;flex-direction:column}
+.combo.madame{border-top:5px solid #b31b2b}
+.combo.magic{border-top:5px solid #e57aa0}
+.combo-tag{font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--rosa-forte);font-weight:500}
+.combo h3{font-size:1.75rem;margin:4px 0 12px}
+.combo ul{list-style:none;display:grid;gap:5px;margin-bottom:16px;color:var(--suave);font-weight:300;font-size:.95rem}
+.combo li{display:flex;gap:8px}
+.combo li::before{content:"✓";color:var(--rosa-forte);font-weight:500}
+.combo-preco{margin-top:auto;padding-top:14px;border-top:1px dashed var(--linha)}
+.valor{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:600;line-height:1}
+.valor small{font-size:.5em;vertical-align:.7em;margin-right:3px}
+.de{text-decoration:line-through;color:var(--suave);font-size:.9rem;margin-right:6px}
+.parcela{display:block;font-size:.8rem;color:var(--suave);margin-top:6px;letter-spacing:.03em}
+.linhas{display:grid;gap:2px}
+.linha-preco{display:flex;align-items:baseline;gap:8px;font-size:.98rem}
+.linha-preco span:first-child{white-space:nowrap}
+.linha-preco i{flex:1;border-bottom:1px dotted var(--rosa-medio);transform:translateY(-4px)}
+.linha-preco b{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:600;white-space:nowrap}
+.promo{margin-top:10px;background:var(--rosa);border-radius:12px;padding:10px 14px;font-size:.92rem}
+.promo b{white-space:nowrap;font-family:'Cormorant Garamond',serif;font-size:1.3rem}
+.obs{font-size:.8rem;color:var(--suave);margin-top:10px;line-height:1.45}
+.adicionais{background:#fff;border-radius:24px;padding:28px 30px;border:1px solid var(--linha);max-width:720px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4px 36px}
+@media(max-width:620px){.adicionais{grid-template-columns:1fr}}
+.precos-rodape{text-align:center;margin-top:30px;color:var(--suave);font-size:.88rem;font-weight:300}
+.precos-rodape .btn{margin-top:14px}
+
 /* Unidades */
 .unidades{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:52px}
 .unidade{border:1px solid var(--linha);border-radius:var(--raio);overflow:hidden;background:#fff;display:flex;flex-direction:column}
@@ -218,6 +255,7 @@ footer a:hover{color:var(--rosa)}
       <ul>
         <li><a href="#especialidades">Especialidades</a></li>
         <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#precos">Preços</a></li>
         <li><a href="#unidades">Unidades</a></li>
       </ul>
     </nav>
@@ -238,7 +276,7 @@ footer a:hover{color:var(--rosa)}
         <a class="btn btn-zap" href="#unidades">
           <svg class="i" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>Agendar horário
         </a>
-        <a class="btn btn-contorno" href="#servicos">Ver serviços</a>
+        <a class="btn btn-contorno" href="#precos">Ver preços</a>
       </div>
       <a class="nota-google" href="https://www.google.com/maps/search/?api=1&query=Vanessa+Hair+R.+Sab%C3%A1+Said+2225+Teresina" target="_blank" rel="noopener">
         <strong>4,9</strong><span class="estrelas" aria-hidden="true">★★★★★</span><span>511 avaliações no Google</span>
@@ -309,8 +347,63 @@ footer a:hover{color:var(--rosa)}
       <div class="servico"><span>Bronze</span><small>Corpo</small></div>
     </div>
     <div class="servicos-cta">
-      <p>Quer saber valores ou tirar uma dúvida? Fala com a gente no WhatsApp da unidade mais perto de você.</p>
-      <a class="btn" href="#unidades">Escolher unidade</a>
+      <p>Confira os valores de cada combo na nossa tabela de preços.</p>
+      <a class="btn" href="#precos">Ver tabela de preços</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- TABELA DE PREÇOS (✏️ para mudar um valor, procure o número aqui) -->
+<section class="secao precos-bg" id="precos">
+  <div class="container centro">
+    <p class="olho">Tabela de preços</p>
+    <h2>Escolha sua <em>transformação</em></h2>
+    <p class="intro">Combos pensados pra cada tipo de cabelo, com parcelamento sem juros no cartão.</p>
+    <div class="abas" role="tablist">
+      <button class="aba ativa" data-p="p-escova">Escova e cuidado</button>
+      <button class="aba" data-p="p-liso">Liso sem formol</button>
+      <button class="aba" data-p="p-crespo">Liso para crespas e cacheadas</button>
+      <button class="aba" data-p="p-cachos">Cachos e afro</button>
+      <button class="aba" data-p="p-adicionais">Adicionais</button>
+    </div>
+  </div>
+  <div class="container">
+    <div class="painel ativo" id="p-escova">
+<p class="painel-intro">Pra sair do salão com o cabelo brilhando.</p>
+<div class="combos">
+<article class="combo "><span class="combo-tag">Escova</span><h3>Escova de Brilho</h3><ul><li>Lavado caprichado</li><li>Escova modelada</li><li>Finalização de luxo com sérum especial e perfume capilar com brilho</li></ul><div class="combo-preco"><div class="linhas"><div class="linha-preco"><span>Curto</span><i></i><b>R$ 59,97</b></div><div class="linha-preco"><span>Médio</span><i></i><b>R$ 69,97</b></div><div class="linha-preco"><span>Longo</span><i></i><b>R$ 79,97</b></div><div class="linha-preco"><span>Extra longo</span><i></i><b>R$ 89,97</b></div><div class="linha-preco"><span>Rapunzel</span><i></i><b>R$ 99,97</b></div></div><p class="obs">Cabelos 100% crespos e cacheados podem ter acréscimo.</p></div></article>
+<article class="combo "><span class="combo-tag">Combo</span><h3>Meu Cabelo Saudável</h3><ul><li>Lavado caprichado</li><li>Tratamento regenerador</li><li>Finalização personalizada</li></ul><div class="combo-preco"><span class="de">De R$ 199,00</span><span class="valor"><small>R$</small>159,97</span><span class="parcela">Em até 2x sem juros no cartão</span></div></article>
+</div></div>
+    <div class="painel" id="p-liso">
+<p class="painel-intro">Alisamento sem formol, com duas linhas: <b>Botox Fios de Madame</b> e <b>Progressiva Magic</b>.</p>
+<div class="combos">
+<article class="combo magic"><span class="combo-tag">Progressiva Magic</span><h3>Liso Turbinado</h3><ul><li>Progressiva Magic + Photon Hair</li><li>Lavado reparador pós-química</li><li>Finalização especial</li></ul><div class="combo-preco"><span class="valor"><small>R$</small>297,00</span><span class="parcela">Em até 3x sem juros no cartão</span><p class="obs">Não válido para cabelos 100% crespos e cacheados. Tabela válida até 6 meses do último retoque.</p></div></article>
+<article class="combo magic"><span class="combo-tag">Progressiva Magic</span><h3>Liso Premium</h3><ul><li>Progressiva Magic Premium + Photon Hair</li><li>Tratamento pós com vapor de ozônio</li><li>Ajuste no corte</li><li>Finalização premium</li></ul><div class="combo-preco"><span class="valor"><small>R$</small>397,00</span><span class="parcela">Em até 4x sem juros no cartão</span><p class="obs">Não válido para cabelos 100% crespos e cacheados. Tabela válida até 6 meses do último retoque.</p></div></article>
+<article class="combo madame"><span class="combo-tag">Botox Fios de Madame</span><h3>Liso Turbinado</h3><ul><li>Botox Fios de Madame</li><li>Photon Hair</li><li>Lavado reparador pós-química</li><li>Finalização especial</li></ul><div class="combo-preco"><span class="valor"><small>R$</small>277,00</span><span class="parcela">Em até 3x sem juros no cartão</span><p class="obs">Não válido para cabelos 100% crespos e cacheados. Tabela válida até 6 meses do último retoque.</p></div></article>
+<article class="combo madame"><span class="combo-tag">Botox Fios de Madame</span><h3>Liso Premium</h3><ul><li>Botox Fios de Madame</li><li>Photon Hair</li><li>Vapor de ozônio</li><li>Ajuste de corte</li><li>Finalização premium</li></ul><div class="combo-preco"><span class="valor"><small>R$</small>377,00</span><span class="parcela">Em até 4x sem juros no cartão</span><p class="obs">Não válido para cabelos 100% crespos e cacheados. Tabela válida até 6 meses do último retoque.</p></div></article>
+</div></div>
+    <div class="painel" id="p-crespo">
+<p class="painel-intro">Pra quem tem cabelo crespo ou cacheado e quer transformar.</p>
+<div class="combos">
+<article class="combo magic"><span class="combo-tag">Progressiva Magic</span><h3>Liso do Poder</h3><ul><li>Progressiva Magic + spray de queratina</li><li>Tratamento pós-química com vapor de ozônio</li><li>Ajuste no corte</li><li>Finalização premium</li></ul><div class="combo-preco"><div class="linhas"><div class="linha-preco"><span>Curto e médio</span><i></i><b>R$ 419,97</b></div><div class="linha-preco"><span>Longo e extra longo</span><i></i><b>R$ 597,00</b></div></div><span class="parcela">Em até 5x sem juros no cartão</span></div></article>
+<article class="combo madame"><span class="combo-tag">Botox Fios de Madame</span><h3>Liso do Poder</h3><ul><li>Botox Fios de Madame + spray de queratina</li><li>Tratamento pós-química com vapor de ozônio</li><li>Ajuste de corte</li><li>Finalização premium</li></ul><div class="combo-preco"><div class="linhas"><div class="linha-preco"><span>Curto e médio</span><i></i><b>R$ 399,97</b></div><div class="linha-preco"><span>Longo e extra longo</span><i></i><b>R$ 576,97</b></div></div><span class="parcela">Em até 5x sem juros no cartão</span></div></article>
+</div></div>
+    <div class="painel" id="p-cachos">
+<p class="painel-intro">Cachos definidos, soltos e cheios de vida.</p>
+<div class="combos">
+<article class="combo "><span class="combo-tag">Combo</span><h3>Soltura de Cachos</h3><ul><li>Tratamento pré-química</li><li>Tratamento pós-química com vapor de ozônio</li><li>Finalização</li><li>Contorno dos bigudinhos, se necessário</li></ul><div class="combo-preco"><div class="linhas"><div class="linha-preco"><span>Curto</span><i></i><b>R$ 300,00</b></div><div class="linha-preco"><span>Médio</span><i></i><b>R$ 350,00</b></div><div class="linha-preco"><span>Longo</span><i></i><b>R$ 400,00</b></div></div><span class="parcela">Em até 4x sem juros no cartão</span><p class="obs">Pra quem tem fator de encolhimento.</p></div></article>
+<article class="combo "><span class="combo-tag">Combo</span><h3>Permanente Afro</h3><ul><li>Tratamento pré e pós-química</li><li>Vapor de ozônio</li><li>Finalização</li></ul><div class="combo-preco"><div class="linhas"><div class="linha-preco"><span>Curto</span><i></i><b>R$ 750,00</b></div><div class="linha-preco"><span>Médio</span><i></i><b>R$ 800,00</b></div><div class="linha-preco"><span>Longo</span><i></i><b>R$ 900,00</b></div><div class="linha-preco"><span>Extra longo</span><i></i><b>R$ 1.000,00</b></div></div><div class="promo">Promoção de segunda a quarta: <b>R$ 700,00</b> qualquer tamanho</div><span class="parcela">Em até 6x sem juros no cartão</span><p class="obs">Pode haver acréscimo de acordo com a avaliação profissional.</p></div></article>
+<article class="combo "><span class="combo-tag">Combo</span><h3>Desprogressiva: de volta aos cachos</h3><ul><li>Avaliação e teste de mechas obrigatórios</li><li>Teste de mechas só após 5 a 6 meses da última química</li></ul><div class="combo-preco"><div class="linhas"><div class="linha-preco"><span>Curto</span><i></i><b>R$ 800,00</b></div><div class="linha-preco"><span>Médio</span><i></i><b>R$ 900,00</b></div><div class="linha-preco"><span>Longo</span><i></i><b>R$ 1.300,00</b></div></div><span class="parcela">Em até 6x sem juros no cartão</span></div></article>
+</div></div>
+    <div class="painel" id="p-adicionais">
+<p class="painel-intro">Turbine sua transformação. Valores adicionais ao serviço principal.</p>
+<div class="adicionais"><div class="linha-preco"><span>Pré-química</span><i></i><b>R$ 59,97</b></div><div class="linha-preco"><span>Pós-química</span><i></i><b>R$ 59,97</b></div><div class="linha-preco"><span>Ajuste no corte</span><i></i><b>R$ 49,97</b></div><div class="linha-preco"><span>Vapor de ozônio</span><i></i><b>R$ 49,97</b></div><div class="linha-preco"><span>Finalização premium</span><i></i><b>R$ 29,97</b></div><div class="linha-preco"><span>Corte específico</span><i></i><b>R$ 99,97</b></div><div class="linha-preco"><span>Tratamento premium</span><i></i><b>R$ 99,97</b></div><div class="linha-preco"><span>Escova lisa ou modelada</span><i></i><b>R$ 49,97</b></div><div class="linha-preco"><span>Lavado detox</span><i></i><b>R$ 39,00</b></div><div class="linha-preco"><span>Estabilizador de pH</span><i></i><b>R$ 45,00</b></div></div>
+<p class="obs" style="text-align:center">Estabilizador de pH indicado para cabelos sensibilizados.</p>
+</div>
+    <div class="precos-rodape">
+      <p>Valores sujeitos a alteração. Confirme com a equipe na hora do agendamento.</p>
+      <a class="btn btn-preto" href="#unidades">Agendar meu horário</a>
     </div>
   </div>
 </section>
@@ -465,6 +558,13 @@ footer a:hover{color:var(--rosa)}
   document.getElementById('status-texto').textContent = texto;
   document.getElementById('ano').textContent = new Date().getFullYear();
 })();
+
+document.querySelectorAll('.aba').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.querySelectorAll('.aba').forEach(function (x) { x.classList.toggle('ativa', x === b); });
+    document.querySelectorAll('.painel').forEach(function (p) { p.classList.toggle('ativo', p.id === b.dataset.p); });
+  });
+});
 </script>
 </body>
 </html>
